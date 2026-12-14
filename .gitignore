@@ -1,0 +1,11 @@
+# Local builds and downloaded firmware
+*.img
+*.zip
+ec.rec
+ec_zero.rec
+/p3x
+/p3x.exe
+/scripts/p3x/p3x
+/scripts/p3x/p3x.exe
+__pycache__/
+*.pyc

@@ -1,0 +1,114 @@
+Pixel 3 XL (Verizon) bootloader unlock — Citadel AVB-state rescue + GhostLock
+Copyright (C) 2026 Ad019El and contributors
+
+This repository combines original adaptation work with code derived from
+GPL-2.0 and MIT-licensed upstream projects. The repository as a whole is
+distributed under GPL-2.0; the MIT-licensed portion retains its MIT terms.
+The documentation is CC BY-SA 4.0 unless otherwise noted.
+
+==============================================================================
+1. Component inventory
+==============================================================================
+
+  scripts/p3x/p3x.c
+      GPL-2.0. Adapted from the GhostLock 4.19 alioth port exploit/gl12.c
+      (GPL-2.0), which is derived from
+      Repobor/ghostlock-cve-2026-43499-4.19-thyme (GPL-2.0), which derives
+      from ccp-p/ghostlock-cve-2026-43499-4.19-k40 and
+      IonStack/CVE-2026-43499 (Apache-2.0).
+
+      Pixel 3 XL adaptation changes include: target_crosshatch.h offsets;
+      KASLR/current/stack leak routines; 4.9 rt_mutex_waiter / rt_mutex layout;
+      fake rt_mutex FL and dummy waiter inside the setsockopt stamp buffer;
+      removal of the post-stamp syscall; current-leak retry/abort guard;
+      per-mode root command channel via /dev/p3x_* files and the mode-41
+      one-shot command helper.
+
+  scripts/p3x/target_crosshatch.h
+      Original work of this repository (GPL-2.0). Kernel offsets, task_struct
+      offsets, waiter/stack depths and stamp constants derived from the Pixel 3
+      XL (crosshatch) SP1A.210812.016.C1 vmlinux.
+
+  scripts/build_rec_p3.py
+      Adapted from build_rec.py in wryzzew/pixel4-carrier-oem-unlock
+      (MIT License, Copyright (c) 2026 wryzzew). Changes: Pixel 3 XL SLOT_B
+      address and documentation, input validation, input hash printing,
+      refusal of already-modified inputs, and clean-room formatting.
+
+      MIT License text for the derived portions:
+
+      Permission is hereby granted, free of charge, to any person obtaining a
+      copy of this software and associated documentation files (the
+      "Software"), to deal in the Software without restriction, including
+      without limitation the rights to use, copy, modify, merge, publish,
+      distribute, sublicense, and/or sell copies of the Software, and to
+      permit persons to whom the Software is furnished to do so, subject to
+      the following conditions:
+
+      The above copyright notice and this permission notice shall be included
+      in all copies or substantial portions of the Software.
+
+      THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+      OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+      MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+      IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+      CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+      TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+      SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+  scripts/p3x/build.sh
+      Original work of this repository (GPL-2.0).
+
+  README.md, docs/
+      Copyright (C) 2026 Ad019El and contributors. CC BY-SA 4.0 unless
+      otherwise noted.
+
+==============================================================================
+2. Upstream projects
+==============================================================================
+
+  IonStack/CVE-2026-43499
+      Original PoC for kernel 6.x, Apache License 2.0.
+      https://github.com/IonStack/CVE-2026-43499
+
+  ccp-p/ghostlock-cve-2026-43499-4.19-k40
+      First 4.19 port, Apache License 2.0.
+      https://github.com/ccp-p/ghostlock-cve-2026-43499-4.19-k40
+
+  Repobor/ghostlock-cve-2026-43499-4.19-thyme
+      4.19 perf-side-channel route, GPL-2.0.
+      https://github.com/Repobor/ghostlock-cve-2026-43499-4.19-thyme
+
+  wryzzew/pixel4-carrier-oem-unlock
+      Pixel 4 (flame) carrier/OEM unlock via Citadel rescue abuse and AVB state
+      migration, MIT License. The Pixel 3 XL procedure in this repository is an
+      adaptation of that method.
+      https://github.com/wryzzew/pixel4-carrier-oem-unlock
+
+  Quarkslab Titan M research
+      Background on Citadel/Titan M firmware, the rescue format and the
+      bin2rec / titanm tooling.
+      https://github.com/quarkslab/titanm
+      https://blog.quarkslab.com/attacking-titan-m-with-only-one-byte.html
+
+  AOSP platform/external/nos and hardware/google/pixel
+      app_nugget.h (NUGGET_PARAM_NUKE_FROM_ORBIT / ERASE_CONFIRMATION) and
+      citadel_updater sources.
+
+==============================================================================
+3. Materials NOT included in this repository
+==============================================================================
+
+  - Google Pixel 3 XL factory images, bootloader, vendor images, firmware
+    (including ec.bin and ec.rec). Obtain these from Google's official factory
+    image page for crosshatch.
+  - Any modified or official ec.rec. Generate ec_zero.rec locally from the
+    matching official ec.rec with scripts/build_rec_p3.py.
+
+==============================================================================
+4. Verified target
+==============================================================================
+
+  Pixel 3 XL crosshatch (G013C), Verizon, Android 12 SP1A.210812.016.C1,
+  kernel 4.9.270-g862f51bac900-ab7613625, bootloader b1c1-0.4-7617406,
+  Citadel C2-PVT RW_B 0.0.3/chunk_ab7568588-df87227 (2021-07-21).
