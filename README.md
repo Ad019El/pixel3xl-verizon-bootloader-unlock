@@ -451,10 +451,17 @@ debugging if you want ADB.
 The Verizon Pixel 3 XL has eSIM hardware (the second IMEI can often be seen via
 `*#06#`), but Verizon's SKU/firmware disables eSIM at the carrier/software
 level. Unlocking the bootloader does **not** enable eSIM by itself. On Pixel 3,
-LineageOS also does not support adding/switching eSIM profiles. Some users
-reported that `settings put global euicc_provisioned 1` exposes the eSIM menu on
-stock, but on the Verizon SKU it is not a reliable or persistent fix. Treat eSIM
-as unavailable on this unit.
+LineageOS also does not support adding/switching eSIM profiles.
+
+On the test device (after unlock + wipe), `adb shell settings put global
+euicc_provisioned 1` did expose the **“+” / Add SIM** entry under *Network &
+internet → SIMs* and launched the EuiccGoogle **“Add a number using eSIM”**
+flow. The flow stopped at **“Connect to Wi‑Fi — You’ll need it to download your
+SIM”**. Actual eSIM provisioning was not completed/tested because no test eSIM
+profile was available. The setting may be reset by a factory data reset; some
+Verizon units reportedly lack a usable EID, in which case provisioning will fail
+even with the UI visible. Treat actual eSIM service on this unit as
+unverified/likely unavailable until tested with a carrier profile.
 
 ---
 
